@@ -1,0 +1,289 @@
+:root {
+    --primary: #00c853; 
+    --secondary: #2962ff;
+    --bg-light: #f0f2f5;
+    --text-light: #1a1a1a;
+    --glass-light: rgba(255, 255, 255, 0.7);
+    --border-light: rgba(255, 255, 255, 0.5);
+    
+    --bg-dark: #0f172a;
+    --text-dark: #e2e8f0;
+    --glass-dark: rgba(30, 41, 59, 0.8);
+    --border-dark: rgba(255, 255, 255, 0.1);
+    
+    --blur: 12px;
+    --radius: 20px;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* Sayfa Kaymasını Kilitleme */
+html, body { 
+    overflow-x: hidden; 
+    width: 100%; 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Segoe UI', sans-serif; 
+    transition: background 0.3s, color 0.3s; 
+    background: var(--bg-light); color: var(--text-light); min-height: 100vh; 
+}
+body.dark-mode { background: var(--bg-dark); color: var(--text-dark); }
+
+/* Glassmorphism */
+.glass {
+    background: var(--glass-light);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+body.dark-mode .glass { background: var(--glass-dark); border-color: var(--border-dark); }
+
+/* --- HEADER & MENÜ --- */
+header { position: sticky; top: 0; z-index: 1000; padding: 0.8rem 5%; display: flex; justify-content: space-between; align-items: center; }
+
+/* Logo Alanı */
+.logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; }
+.logo-svg { width: 50px; height: 50px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); transition: transform 0.4s; }
+.logo-container:hover .logo-svg { transform: scale(1.1) rotate(5deg); }
+.logo-text-group { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
+.logo-title { font-family: 'Segoe UI', sans-serif; font-size: 1.4rem; font-weight: 900; color: #2c3e50; letter-spacing: -0.5px; }
+.logo-subtitle { font-size: 0.65rem; font-weight: 600; color: #11998e; letter-spacing: 2px; text-transform: uppercase; }
+body.dark-mode .logo-title { color: #ecf0f1; }
+
+.header-right { display: flex; align-items: center; gap: 15px; }
+#theme-toggle { cursor: pointer; background: none; border: none; font-size: 1.5rem; color: inherit; }
+
+/* MENÜ LİNKLERİ (MASAÜSTÜ) */
+.nav-links { display: flex; gap: 20px; list-style: none; align-items: center; margin: 0; padding: 0; }
+.nav-links a { text-decoration: none; color: inherit; font-weight: 500; padding: 5px 10px; border-radius: 10px; transition: 0.3s; }
+.nav-links a:hover { color: var(--primary); background: rgba(0,200,83,0.1); }
+
+/* Hamburger Butonu (Masaüstünde Gizle) */
+#hamburgerBtn, .hamburger { display: none; }
+
+/* Dropdown */
+.dropdown { position: relative; }
+.dropdown-content { display: none; position: absolute; top: 100%; left: 0; min-width: 150px; flex-direction: column; padding: 10px; z-index: 1001; }
+.dropdown:hover .dropdown-content { display: flex; animation: slideDown 0.3s ease; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Arama Kutusu */
+.mini-search { display: flex; align-items: center; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--border-light); }
+.mini-search input { background: transparent; border: none; outline: none; width: 0; transition: 0.4s; color: inherit; }
+.mini-search:hover input, .mini-search input:focus { width: 140px; padding-right: 10px; }
+
+/* --- HERO & SLIDER --- */
+.hero { padding: 2rem 5%; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.main-headline { height: 400px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 2rem; }
+.main-headline img { position: absolute; top:0; left:0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.headline-content { z-index: 1; background: rgba(0,0,0,0.6); color: white; padding: 15px; border-radius: 15px; backdrop-filter: blur(5px); }
+
+/* Slider (Öne Çıkanlar) */
+.slider-container { margin: 30px 0; position: relative; }
+.slider-wrapper { display: flex; align-items: center; padding: 0 5%; position: relative; }
+.slider-track { display: flex; gap: 20px; overflow-x: auto; scroll-behavior: smooth; padding: 20px 5px; scroll-snap-type: x mandatory; width: 100%; -ms-overflow-style: none; scrollbar-width: none; }
+.slider-track::-webkit-scrollbar { display: none; }
+.slider-card { min-width: 250px; height: 300px; position: relative; border-radius: 20px; overflow: hidden; scroll-snap-align: start; flex-shrink: 0; transition: 0.3s; cursor: pointer; }
+.slider-card:hover { transform: translateY(-5px); }
+.slider-card img { width: 100%; height: 100%; object-fit: cover; }
+.slider-info { position: absolute; bottom: 0; width: 100%; padding: 15px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); color: white; }
+.slider-btn { background: var(--glass-light); border: 1px solid var(--border-light); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; position: absolute; z-index: 10; font-size: 1.2rem; }
+.prev-btn { left: 10px; } .next-btn { right: 10px; }
+
+/* --- GRID & KARTLAR --- */
+.news-grid { padding: 2rem 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+.news-card { overflow: hidden; display: flex; flex-direction: column; }
+.news-card img { width: 100%; height: 200px; object-fit: cover; }
+.card-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 10px; }
+.tag { color: var(--primary); font-weight: bold; text-transform: uppercase; font-size: 0.8rem; }
+.read-more { margin-top: auto; color: var(--secondary); text-decoration: none; font-weight: bold; }
+
+/* Video Galeri */
+.video-section { padding: 2rem 5%; background: linear-gradient(45deg, rgba(0,200,83,0.1), rgba(41,98,255,0.1)); border-radius: 50px 50px 0 0; margin-top: 2rem; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem; color: white; text-shadow: 0 0 10px black; }
+
+/* --- BİLGİ ÇUBUĞU --- */
+.info-bar { width: 90%; margin: 15px auto; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; font-weight: 600; }
+.info-item { display: flex; align-items: center; gap: 5px; }
+
+/* --- WHATSAPP BUTONU --- */
+.whatsapp-btn {
+    position: fixed; bottom: 30px; right: 30px; background-color: #25d366; 
+    width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 2000; text-decoration: none; transition: all 0.3s ease;
+}
+.whatsapp-btn svg { width: 32px; height: 32px; fill: white; }
+.whatsapp-btn:hover { background-color: #128c7e; transform: scale(1.1) rotate(10deg); }
+.tooltip-text {
+    position: absolute; right: 75px; background-color: rgba(0,0,0,0.8); color: white;
+    padding: 6px 12px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; 
+    opacity: 0; visibility: hidden; transform: translateX(20px); transition: all 0.3s ease; pointer-events: none;
+}
+.whatsapp-btn:hover .tooltip-text { opacity: 1; visibility: visible; transform: translateX(0); }
+
+/* --- SOSYAL MEDYA İKONLARI --- */
+.social-icons { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+.social-link { width: 50px; height: 50px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; font-size: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.3s; }
+.social-link:hover { transform: translateY(-5px) scale(1.1); color: white; }
+.social-link.instagram:hover { background: #d6249f; }
+.social-link.facebook:hover { background: #1877F2; }
+.social-link.twitter:hover { background: #000000; }
+.social-link.youtube:hover { background: #FF0000; }
+.social-link.tiktok:hover { background: #000000; }
+
+/* --- DETAY SAYFASI --- */
+.action-btn { padding: 10px 20px; border: none; border-radius: 50px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--text-light); display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+.action-btn:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+.reaction-icons { display: flex; justify-content: center; gap: 20px; }
+.reaction-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: 0.2s; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 15px; min-width: 60px; }
+.reaction-item:hover { transform: scale(1.15); background: rgba(255,255,255,0.2); }
+.emoji { font-size: 2rem; margin-bottom: 5px; }
+
+/* Admin Panel */
+.admin-container { display: flex; min-height: 100vh; padding-top: 80px; }
+.sidebar { width: 250px; padding: 20px; display: flex; flex-direction: column; gap: 10px; margin-left: 20px; height: calc(100vh - 100px); }
+.admin-content { flex: 1; padding: 20px; }
+
+/* --- TRAFİK & WIDGETS --- */
+.traffic-section { border-radius: 20px; background: rgba(255, 255, 255, 0.5); }
+body.dark-mode .traffic-section { background: rgba(30, 41, 59, 0.6); }
+.map-container { width: 100%; height: 400px; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-light); }
+.city-widgets { display: flex; gap: 20px; }
+.widget-card { transition: transform 0.3s ease; }
+.widget-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+/* --- SON DAKİKA --- */
+.breaking-news-container { width: 90%; margin: 15px auto; height: 50px; display: flex; align-items: center; overflow: hidden; position: relative; background: #fff; border-left: 5px solid #d50000; }
+body.dark-mode .breaking-news-container { background: var(--bg-dark); }
+.breaking-title { background: #d50000; color: white; height: 100%; display: flex; align-items: center; padding: 0 20px; font-weight: bold; font-size: 0.9rem; z-index: 10; box-shadow: 5px 0 10px rgba(0,0,0,0.1); white-space: nowrap; }
+.blink { animation: blinker 1.5s linear infinite; margin-right: 5px; color: #fff; }
+@keyframes blinker { 50% { opacity: 0; } }
+.breaking-scroll { flex: 1; overflow: hidden; display: flex; align-items: center; }
+.breaking-track { display: flex; gap: 50px; animation: scrollLeft 25s linear infinite; white-space: nowrap; padding-left: 100%; }
+.breaking-track span { font-weight: 500; color: var(--text-light); display: flex; align-items: center; }
+body.dark-mode .breaking-track span { color: var(--text-dark); }
+@keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+/* --- ÇEREZ & BÜLTEN --- */
+.cookie-banner { position: fixed; bottom: 20px; left: 5%; width: 90%; padding: 20px; background: rgba(30, 41, 59, 0.95); color: white; display: flex; align-items: center; justify-content: space-between; gap: 20px; z-index: 9999; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slideUp 1s ease; }
+.cookie-btn { background: var(--primary); color: white; border: none; padding: 10px 25px; border-radius: 10px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+@keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+.newsletter-section { position: relative; z-index: 50; }
+
+/* --- GALERİ & LIGHTBOX --- */
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 15px; }
+.gallery-item { position: relative; border-radius: 15px; overflow: hidden; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.gallery-item:hover img { transform: scale(1.1); }
+.overlay { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); display: flex; align-items: flex-end; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
+.gallery-item:hover .overlay { opacity: 1; }
+.overlay span { color: white; font-weight: bold; font-size: 1.1rem; transform: translateY(20px); transition: transform 0.3s ease; }
+.gallery-item:hover .overlay span { transform: translateY(0); }
+.lightbox { display: none; position: fixed; z-index: 9999999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.95); backdrop-filter: blur(5px); }
+.lightbox-content { margin: auto; display: block; width: 80%; max-width: 900px; max-height: 80vh; object-fit: contain; border-radius: 10px; box-shadow: 0 0 20px rgba(255,255,255,0.2); animation: zoomEffect 0.3s; }
+@keyframes zoomEffect { from {transform:scale(0)} to {transform:scale(1)} }
+#unique-lb-caption { margin: auto; display: block; width: 80%; max-width: 700px; text-align: center; color: #ccc; padding: 10px 0; font-size: 1.2rem; font-weight: bold; }
+.close-lightbox { position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; z-index: 10000000; }
+
+/* --- MANŞET SLIDER (DÜZELTİLDİ) --- */
+.slide-caption { position: absolute; bottom: 0; left: 0; width: 100%; padding: 60px 20px 20px 20px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); color: white; z-index: 2; }
+.slide-caption h2 { font-size: 1.8rem; margin: 0 0 5px 0; cursor: pointer; transition: 0.3s; }
+.slider-numbers { position: absolute; bottom: 15px; right: 20px; z-index: 10; display: flex; gap: 5px; }
+.dot { width: 30px; height: 30px; background: rgba(255,255,255,0.3); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; border-radius: 5px; transition: 0.3s; backdrop-filter: blur(2px); }
+.dot:hover, .dot.active { background: var(--primary); transform: translateY(-3px); box-shadow: 0 5px 10px rgba(0,0,0,0.3); }
+.special-badge { position: absolute; top: 20px; left: 20px; background: #d50000; color: white; padding: 5px 12px; border-radius: 50px; font-weight: bold; font-size: 0.85rem; z-index: 10; display: flex; align-items: center; gap: 8px; box-shadow: 0 5px 15px rgba(213, 0, 0, 0.4); }
+.pulse-dot { width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse-red 1.5s infinite; }
+@keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
+.fade { animation-name: fade; animation-duration: 1.5s; }
+@keyframes fade { from {opacity: .8} to {opacity: 1} }
+.mySlides { display: none; width: 100%; height: 100%; position: relative; }
+
+/* --- YAN SEKMELER --- */
+.side-news-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); text-decoration: none; color: var(--text-light); transition: 0.2s; }
+body.dark-mode .side-news-item { color: var(--text-dark); }
+.side-news-item:hover { background: rgba(0,0,0,0.03); padding-left: 15px; }
+.time-badge { font-size: 0.75rem; font-weight: bold; color: var(--primary); background: rgba(0, 200, 83, 0.1); padding: 3px 6px; border-radius: 4px; }
+.rank-badge { width: 25px; height: 25px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem; flex-shrink: 0; }
+
+/* ==========================================================================
+   MOBİL MENÜ İÇİN GARANTİ ÇÖZÜM
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    /* 1. Hamburger Butonunu Göster */
+    #hamburgerBtn, .hamburger {
+        display: block !important;
+        font-size: 1.8rem;
+        cursor: pointer;
+        z-index: 2000;
+        margin-left: 10px;
+    }
+
+    /* 2. Menü Linklerini Normalde GİZLE */
+    #navMenu, .nav-links {
+        display: none !important;
+        flex-direction: column !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        width: 100% !important;
+        background-color: white !important;
+        border-top: 1px solid #ddd;
+        z-index: 1999;
+        padding: 20px 0 !important;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+
+    /* 3. JS ile 'mobile-active' eklenince GÖSTER */
+    #navMenu.mobile-active, .nav-links.mobile-active {
+        display: flex !important;
+    }
+
+    /* Diğer Mobil Ayarlar */
+    .header-right { gap: 5px; }
+    .mini-search input { width: 80px; }
+    .mini-search input:focus { width: 120px; }
+    .hero { grid-template-columns: 1fr; }
+    .main-headline { height: 250px; }
+    .city-widgets { flex-direction: column; }
+    .traffic-legend { display: none !important; }
+    .map-container { height: 300px; }
+    .cookie-banner { flex-direction: column; text-align: center; }
+    .newsletter-form { flex-direction: column !important; padding: 0 !important; gap: 15px !important; }
+    .newsletter-form input { width: 100% !important; text-align: center; }
+    .newsletter-form button { width: 100% !important; }
+    .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+    .lightbox-content { width: 95%; }
+}
+/* --- WHATSAPP BUTONU CANLI ANİMASYONU --- */
+
+/* Hem HTML'deki hem JS ile eklenen butonu kapsar */
+.whatsapp-btn, .js-whatsapp-btn {
+    animation: whatsappPulse 2s infinite !important; /* Sürekli tekrarla */
+    transition: transform 0.3s ease; /* Yumuşak geçiş */
+}
+
+/* Animasyonun Kendisi (Nabız Efekti) */
+@keyframes whatsappPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
+    }
+    70% {
+        transform: scale(1.1); /* %10 Büyü */
+        box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); /* Yeşil halka genişleyerek kaybolsun */
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* Üzerine gelince animasyon dursun ve büyüsün */
+.whatsapp-btn:hover, .js-whatsapp-btn:hover {
+    animation: none !important;
+    transform: scale(1.2) rotate(10deg); /* Biraz daha büyü ve dön */
+    background-color: #128c7e; /* Koyu yeşil yap */
+}
